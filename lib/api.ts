@@ -1,6 +1,6 @@
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "") ||
-  "https://careerhub-backend-wle5.onrender.com";
+  "https://careerhub-backend-wle5.onrender.com/api";
 
 const ADMIN_TOKEN_KEY = "careerhub_admin_token";
 const ADMIN_USER_KEY = "careerhub_admin_user";
