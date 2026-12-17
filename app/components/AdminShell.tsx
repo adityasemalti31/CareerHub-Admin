@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpen,
+  Building2,
   ClipboardCheck,
   FileText,
   GraduationCap,
@@ -12,6 +13,8 @@ import {
   LogOut,
   Menu,
   MessageSquare,
+  PlayCircle,
+  Radio,
   Users,
   X,
 } from "lucide-react";
@@ -26,6 +29,9 @@ import {
 
 const navItems = [
   { label: "Dashboard", href: "/", icon: LayoutDashboard },
+  { label: "Institutions", href: "/institutions", icon: Building2 },
+  { label: "Video Classes", href: "/classes", icon: PlayCircle },
+  { label: "Live Sessions", href: "/live-sessions", icon: Radio },
   { label: "Courses", href: "/courses", icon: BookOpen },
   { label: "Exams", href: "/exams", icon: GraduationCap },
   { label: "Mock Tests", href: "/mock-tests", icon: ClipboardCheck },

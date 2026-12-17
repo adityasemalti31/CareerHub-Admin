@@ -127,6 +127,7 @@ export default function AdminUsersPage() {
                       className="rounded-lg border border-[#263449] bg-[#0B1020] px-2.5 py-1.5 text-xs font-bold text-white"
                     >
                       <option value="student">student</option>
+                      <option value="institution">institution</option>
                       <option value="admin">admin</option>
                     </select>
                   </td>

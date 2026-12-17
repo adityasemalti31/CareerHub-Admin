@@ -4,9 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   BookOpen,
+  Building2,
   ClipboardCheck,
   GraduationCap,
   MessageSquare,
+  PlayCircle,
+  Radio,
   Trophy,
   Users,
 } from "lucide-react";
@@ -16,9 +19,12 @@ import { adminRequest } from "@/lib/api";
 interface DashboardData {
   overview: {
     users: { total: number; active: number };
+    institutions?: { total: number; active: number; verified: number };
     courses: { total: number; published: number };
     exams: { total: number; published: number };
     mockTests: { total: number; published: number };
+    videoClasses?: { total: number; published: number };
+    liveSessions?: { total: number; liveNow: number };
     attempts: number;
     enrollments: number;
     contactMessages: { total: number; new: number };
@@ -93,6 +99,27 @@ export default function AdminDashboardPage() {
           href: "/mock-tests",
         },
         {
+          label: "Institutions",
+          value: data.overview.institutions?.total || 0,
+          sub: `${data.overview.institutions?.verified || 0} verified`,
+          icon: Building2,
+          href: "/institutions",
+        },
+        {
+          label: "Video Classes",
+          value: data.overview.videoClasses?.total || 0,
+          sub: `${data.overview.videoClasses?.published || 0} published`,
+          icon: PlayCircle,
+          href: "/classes",
+        },
+        {
+          label: "Live Sessions",
+          value: data.overview.liveSessions?.total || 0,
+          sub: `${data.overview.liveSessions?.liveNow || 0} live now`,
+          icon: Radio,
+          href: "/live-sessions",
+        },
+        {
           label: "Inquiries",
           value:
             data.overview.contactMessages.total +
@@ -122,7 +149,7 @@ export default function AdminDashboardPage() {
         <p className="text-sm text-slate-400">Loading analytics...</p>
       ) : (
         <div className="space-y-8">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {stats.map((s) => (
               <Link
                 key={s.label}
