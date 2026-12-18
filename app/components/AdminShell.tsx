@@ -121,8 +121,8 @@ export default function AdminShell({
               <p className="text-base font-extrabold text-white tracking-tight">
                 Career<span className="text-blue-400">Hub</span>
               </p>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                Admin Panel
+              <p className="text-[10px] font-bold uppercase tracking-widest text-blue-400">
+                Super Admin LMS
               </p>
             </div>
           </Link>
